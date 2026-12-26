@@ -207,6 +207,9 @@ function Music() {
     if (pos >= lyrics[k].t) activeLyric = k
   }
 
+  const playingRef = useRef(false)
+  playingRef.current = playing
+
   useEffect(() => {
     const a = el.current!
     a.muted = audio.isMuted()
@@ -216,19 +219,34 @@ function Music() {
     if (el.current) el.current.volume = vol
     audio.setMusicLevel(vol)
   }, [vol])
+  // reload audio element whenever active track changes
+  useEffect(() => {
+    const a = el.current
+    if (!a) return
+    a.load()
+    if (playingRef.current) {
+      audio.stopMusic()
+      a.play().catch((err: DOMException) => {
+        if (err?.name === 'AbortError') return
+        setDemo(true)
+        setDur(DEMO_LEN)
+        audio.startMusic()
+      })
+    }
+  }, [i])
   // sync motion video playback with audio play/pause state
   useEffect(() => {
     const v = vidRef.current
     if (!v || !hasVideo) return
-    if (playing) void v.play().catch(() => {})
+    if (playing && view === 'motion') void v.play().catch(() => {})
     else v.pause()
-  }, [playing, hasVideo, i])
+  }, [playing, hasVideo, i, view])
   // advance built-in Ken Burns photo slideshow while playing
   useEffect(() => {
-    if (!playing || photos.length <= 1 || hasVideo) return
+    if (!playing || photos.length <= 1 || hasVideo || view !== 'motion') return
     const id = setInterval(() => setSlideIdx((s) => (s + 1) % photos.length), SLIDE_MS)
     return () => clearInterval(id)
-  }, [playing, photos.length, hasVideo])
+  }, [playing, photos.length, hasVideo, view])
   // demo track progress (the built-in lo-fi has no timeline of its own)
   useEffect(() => {
     if (!demo || !playing) return
@@ -249,24 +267,17 @@ function Music() {
     [],
   )
 
-  const load = (k: number, autoplay: boolean) => {
-    setI(k)
-    setPos(0)
-    setDur(0)
-    setDemo(false)
-    setSlideIdx(0)
-    const a = el.current!
-    a.src = list[k].src
-    if (autoplay) play()
-  }
   const play = () => {
     audio.unlock()
     const a = el.current!
-    if (!a.src) a.src = track.src
+    a.muted = audio.isMuted()
+    a.volume = vol
+    setDemo(false)
     audio.stopMusic()
     a.play()
       .then(() => setPlaying(true))
-      .catch(() => {
+      .catch((err: DOMException) => {
+        if (err?.name === 'AbortError') return
         // file belum ada / gagal diputar -> pakai lo-fi bawaan
         setDemo(true)
         setDur(DEMO_LEN)
@@ -275,14 +286,18 @@ function Music() {
       })
   }
   const pause = () => {
-    el.current!.pause()
+    el.current?.pause()
     if (demo) audio.stopMusic()
     setPlaying(false)
   }
   const step = (d: number) => {
     audio.sfx('click')
     if (demo) audio.stopMusic()
-    load((i + d + list.length) % list.length, playing)
+    setPos(0)
+    setDur(0)
+    setDemo(false)
+    setSlideIdx(0)
+    setI((v) => (v + d + list.length) % list.length)
   }
   const seekTo = (t: number) => {
     setPos(t)
@@ -293,12 +308,14 @@ function Music() {
     <div className="flex h-full flex-col items-center justify-between gap-3 overflow-y-auto overscroll-contain px-4 py-4">
       <audio
         ref={el}
-        preload="metadata"
+        src={track.src}
+        preload="auto"
+        playsInline
         onTimeUpdate={(e) => setPos(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
         onEnded={() => step(1)}
         onError={() => {
-          if (playing && !demo) {
+          if (playingRef.current && !demo) {
             setDemo(true)
             setDur(DEMO_LEN)
             audio.startMusic()
