@@ -3,7 +3,7 @@ import { config } from '../data/config'
 import { itemSpriteStyle } from '../data/assets'
 import { audio } from '../audio/audio'
 
-type Tab = 'letter' | 'album' | 'music' | 'wishes'
+type Tab = 'letter' | 'motion' | 'music' | 'wishes'
 const K = config.keepsake
 
 export function Keepsake({ onReplay }: { onReplay: () => void }) {
@@ -39,7 +39,7 @@ export function Keepsake({ onReplay }: { onReplay: () => void }) {
           </nav>
           <section key={tab} className="tab-in min-h-0 flex-1 overflow-hidden rounded-b-xl border-[3px] border-ink bg-paper">
             {tab === 'letter' && <Letter />}
-            {tab === 'album' && <Album />}
+            {tab === 'motion' && <Motion />}
             {tab === 'music' && <Music />}
             {tab === 'wishes' && <Wishes />}
           </section>
@@ -49,7 +49,7 @@ export function Keepsake({ onReplay }: { onReplay: () => void }) {
           onClick={onReplay}
           className="mx-auto mt-3 rounded-xl border-[3px] border-ink bg-cream/90 px-4 py-2 font-pixel text-[10px] text-ink shadow-[0_3px_0_#3b2418] active:translate-y-0.5 active:shadow-none"
         >
-          ↺ Main lagi dari awal
+          ↺ Play again from the start
         </button>
       </div>
     </div>
@@ -77,87 +77,38 @@ function Letter() {
   )
 }
 
-function Album() {
-  const photos = K.photos
-  const [i, setI] = useState(0)
-  const [broken, setBroken] = useState<Record<number, boolean>>({})
-  const startX = useRef<number | null>(null)
-  const swiped = useRef(false)
-  const go = (d: number) => {
-    audio.sfx('click')
-    setI((v) => (v + d + photos.length) % photos.length)
-  }
-  const p = photos[i]
+function Motion() {
+  const m = K.motion
+  const [missing, setMissing] = useState(false)
   return (
-    <div
-      className="flex h-full touch-pan-y flex-col items-center justify-center gap-4 overflow-y-auto overscroll-contain px-4 py-5 select-none"
-      onPointerDown={(e) => {
-        startX.current = e.clientX
-        swiped.current = false
-      }}
-      onPointerUp={(e) => {
-        if (startX.current === null) return
-        const dx = e.clientX - startX.current
-        startX.current = null
-        if (Math.abs(dx) > 40) {
-          swiped.current = true
-          go(dx < 0 ? 1 : -1)
-        } else if (Math.abs(dx) > 10) {
-          swiped.current = true
-        }
-      }}
-      onPointerCancel={() => {
-        startX.current = null
-        swiped.current = false
-      }}
-    >
-      <figure
-        key={i}
-        className="polaroid-in w-[min(78vw,300px)] bg-white p-3 pb-4 shadow-[0_10px_24px_rgba(59,36,24,.3)]"
-        style={{ rotate: `${(i % 2 ? 1 : -1) * 2.5}deg` }}
-        onClick={() => {
-          if (swiped.current) {
-            swiped.current = false
-            return
-          }
-          go(1)
-        }}
-      >
-        <div className="aspect-[4/5] w-full overflow-hidden bg-[#e9dcc4]">
-          {broken[i] ? (
-            <div className="grid h-full w-full place-items-center bg-[linear-gradient(160deg,#f7c9a5,#c7a3d6)] text-center">
-              <div className="flex flex-col items-center gap-2 px-4">
-                <span style={itemSpriteStyle('keychain', 72)} />
-                <span className="text-[11px] font-semibold text-ink/70">Kenangan ini masih disimpan untukmu ♥</span>
-              </div>
+    <div className="flex h-full flex-col items-center justify-center gap-4 overflow-y-auto overscroll-contain px-4 py-5">
+      <div className="relative flex aspect-[4/5] max-h-[380px] w-full max-w-[300px] flex-col items-center justify-center overflow-hidden rounded-2xl border-[3px] border-ink bg-[linear-gradient(160deg,#2c1e4a_0%,#6e3d62_55%,#c77c72_100%)] shadow-[0_6px_0_#3b2418]">
+        {missing ? (
+          <div className="sparkle-field flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center opacity-95">
+            <div className="flex items-center gap-2">
+              <span style={itemSpriteStyle('penguin', 56)} aria-hidden />
+              <span style={itemSpriteStyle('keychain', 48)} aria-hidden />
             </div>
-          ) : (
-            <img
-              src={p.src}
-              alt={p.caption}
-              draggable={false}
-              onError={() => setBroken((b) => ({ ...b, [i]: true }))}
-              className="h-full w-full object-cover"
-            />
-          )}
-        </div>
-        <figcaption className="pt-3 text-center">
-          <p className="text-[15px] font-bold text-ink">{p.caption}</p>
-          <p className="font-pixel text-[10px] text-ink/60">{p.date}</p>
-        </figcaption>
-      </figure>
-      <div className="flex items-center gap-4">
-        <RoundBtn label="Foto sebelumnya" onClick={() => go(-1)}>
-          ◀
-        </RoundBtn>
-        <div className="flex gap-1.5">
-          {photos.map((_, k) => (
-            <span key={k} className={`h-2 w-2 rounded-full border border-ink ${k === i ? 'bg-rose' : 'bg-cream'}`} />
-          ))}
-        </div>
-        <RoundBtn label="Foto berikutnya" onClick={() => go(1)}>
-          ▶
-        </RoundBtn>
+            <p className="font-pixel text-[11px] text-cream">{m.title}</p>
+            <span className="rounded-full bg-night/45 px-3 py-1 text-[11px] font-semibold text-cream/90">
+              Motion Graphic space · ready for your video ♥
+            </span>
+          </div>
+        ) : (
+          <video
+            src={m.src}
+            controls
+            playsInline
+            loop
+            preload="metadata"
+            onError={() => setMissing(true)}
+            className="h-full w-full object-cover"
+          />
+        )}
+      </div>
+      <div className="text-center">
+        <p className="text-[14px] font-bold text-ink">{m.title}</p>
+        <p className="text-[12px] text-ink/65">{m.caption}</p>
       </div>
     </div>
   )
@@ -338,7 +289,7 @@ function Music() {
             }}
             className="shrink-0 rounded-lg border-2 border-ink bg-cream px-2.5 py-1 font-pixel text-[9px] text-ink shadow-[0_2px_0_#3b2418] active:translate-y-0.5 active:shadow-none"
           >
-            {view === 'motion' ? 'KASET' : 'LIRIK'}
+            {view === 'motion' ? 'CASSETTE' : 'LYRICS'}
           </button>
         )}
       </div>
@@ -381,7 +332,7 @@ function Music() {
                 <span style={itemSpriteStyle('keychain', 40)} aria-hidden />
               </div>
               <span className="rounded-full bg-night/45 px-3 py-1 text-[11px] font-semibold text-cream/90">
-                Ruang Motion Graphic · siap untuk fotomu ♥
+                Motion Graphic space · ready for your photos ♥
               </span>
             </div>
           )}
@@ -454,7 +405,7 @@ function Music() {
         </div>
       )}
 
-      {demo && <p className="max-w-[320px] text-center text-[11px] text-ink/65">Memutar versi lo-fi spesial dulu ♪</p>}
+      {demo && <p className="max-w-[320px] text-center text-[11px] text-ink/65">Playing special lo-fi version for now ♪</p>}
 
       <div className="w-full max-w-[360px]">
         <input

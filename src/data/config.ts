@@ -116,30 +116,26 @@ export const config = {
 
   keepsake: {
     title: 'Keepsake Box',
-    tabs: { letter: 'Surat', album: 'Album', music: 'Musik', wishes: 'Doa & Harapan' },
+    tabs: { letter: 'Letter', motion: 'Motion', music: 'Music', wishes: 'Wishes' },
     letter: {
-      greeting: 'Untuk Si Panda kesayanganku,',
+      greeting: 'To my dearest Panda,',
       paragraphs: [
-        'Aku cuma mau bilang satu hal dengan jujur: aku sangat, sangat mencintaimu. Lebih dari yang bisa aku tulis di game kecil ini.',
-        'Aku minta maaf ya, atas sikapku yang kadang terlalu berlebihan dalam mencintaimu. Maaf kalau aku pernah memaksa untuk bertemu saat kamu lagi capek, belum siap, atau memang sedang tidak mau. Harusnya aku lebih sabar, lebih mendengarkan, dan lebih mengerti perasaanmu.',
-        'Tolong banget... jangan pernah merasa bersalah, ya. Sedikit pun jangan. Itu semua bukan salahmu. Kamu tidak pernah salah karena butuh waktu atau ruang untuk dirimu sendiri. Aku yang masih harus banyak belajar mencintaimu dengan cara yang paling membuatmu nyaman.',
-        'Terima kasih sudah pernah hadir dan bikin hari-hariku berarti — setiap tawa kecilmu, susu kotak, roti keju, pinguin biru, dan sore-sore di Malalayang selalu punya tempat paling hangat di hatiku.',
-        'Aku akan selalu mendoakan yang terbaik buat kamu. Semoga kamu selalu sehat, selalu dikelilingi hal-hal baik, hatimu selalu damai, dan semua impianmu tercapai satu per satu. Apa pun yang terjadi, aku selalu berharap kamu bahagia.',
+        "I just want to say one thing honestly: I love you so, so much. More than I could ever fit into this little game.",
+        "I'm truly sorry for the times I loved you too intensely. I'm sorry if I ever pushed to see you when you were tired, not ready, or simply didn't want to. I should have been more patient, listened more closely, and respected how you felt.",
+        "Please... don't ever feel guilty, okay? Not even a little bit. None of it was your fault. You were never wrong for needing time or space for yourself. I'm the one who still has so much to learn about loving you in a way that makes you feel safe and comfortable.",
+        'Thank you for coming into my life and making ordinary days feel meaningful — your little laugh, milk boxes, cheese snacks, the blue penguin, and every small moment we shared will always have the warmest place in my heart.',
+        "I will always pray for the very best for you. I hope you stay healthy, surrounded by good people and gentle things, that your heart feels at peace, and that every dream you carry comes true one by one. No matter what happens, I always hope you're happy.",
       ],
-      closing: 'Dengan seluruh cinta dan doaku,',
-      signature: BOY,
+      closing: 'With all my love and prayers,',
+      signature: 'Me',
     },
-    // Taruh foto di public/photos/ lalu tulis nama filenya di sini.
-    photos: [
-      { src: 'photos/1.jpg', caption: 'Sunset pertama kita di Malalayang', date: '12 Feb 2025' },
-      { src: 'photos/2.jpg', caption: 'Roti keju yang kita rebutin', date: '3 Apr 2025' },
-      { src: 'photos/3.jpg', caption: 'Kamu & pinguin biru', date: '21 Jun 2025' },
-      { src: 'photos/4.jpg', caption: 'Night ride sepanjang Boulevard', date: '17 Agu 2025' },
-    ],
-    // Taruh lagu (.mp3) di public/music/. Jika file belum ada, diputar lagu lo-fi bawaan.
-    // Untuk lirik tersinkronisasi: isi `t` = detik mulai baris tersebut.
-    // Untuk motion graphic: taruh foto di public/photos/ (motion-1.jpg, dst)
-    // atau export video .mp4 pendek lalu isi `motionVideo: 'photos/motion.mp4'`.
+    // Put your motion graphic video (.mp4) at public/photos/motion.mp4.
+    motion: {
+      src: 'photos/motion.mp4',
+      title: 'A Little Story',
+      caption: 'Made just for you ♥',
+    },
+    // Put .mp3 files in public/music/. If missing, built-in lo-fi plays instead.
     playlist: [
       {
         title: 'Stuck',
@@ -161,11 +157,11 @@ export const config = {
           { t: 26, text: "I, I'm stuck on you, wow" },
           { t: 31, text: "I, I'm stuck on you" },
           { t: 35, text: 'How could I ever go on without you now?' },
-          { t: 41, text: '♥  Untuk Si Panda  ♥' },
+          { t: 41, text: '♥  Always For You  ♥' },
         ],
       },
-      { title: 'Sore di Malalayang', artist: 'Lagu Kita', src: 'music/lagu-2.mp3' },
-      { title: 'Peluk Erat', artist: 'Lagu Kita', src: 'music/lagu-3.mp3' },
+      { title: 'Evening Together', artist: 'Our Song', src: 'music/lagu-2.mp3' },
+      { title: 'Hold You Close', artist: 'Our Song', src: 'music/lagu-3.mp3' },
     ] as {
       title: string
       artist: string
@@ -175,12 +171,12 @@ export const config = {
       lyrics?: { t: number; text: string }[]
     }[],
     wishes: [
-      'Semoga kamu selalu sehat, tenang, dan dikelilingi orang-orang yang benar-benar tulus menyayangimu.',
-      'Jangan pernah merasa bersalah atas apa pun yang sudah terjadi. Itu semua bukan salahmu, sedikit pun bukan.',
-      'Maaf kalau caraku mencintaimu pernah terasa memaksa. Aku cuma terlalu sayang, dan aku berdoa agar kamu selalu merasa aman dan dihargai.',
-      'Semoga setiap langkahmu dimudahkan, setiap lelahmu terbayar, dan setiap doa yang kamu simpan diam-diam dikabulkan pada waktu terbaik.',
-      'Apa pun yang terjadi di depan nanti, semoga senyummu selalu secerah sunset di Malalayang. Aku selalu mendoakan yang terbaik untukmu.',
+      'I hope you stay healthy, calm, and always surrounded by people who genuinely care for you.',
+      "Please never feel guilty about anything that happened. It was never your fault — not even a little bit.",
+      "I'm sorry if the way I loved you ever felt pushy. I just cared too much, and I hope you always feel safe and respected.",
+      'May every step you take be made easier, every tiredness be rewarded, and every quiet prayer in your heart be answered at the best time.',
+      "No matter what lies ahead, I hope your smile stays as bright as the evening sky. I'll always wish the very best for you.",
     ],
-    wishHint: 'Ketuk kartu untuk harapan berikutnya',
+    wishHint: 'Tap the card for the next wish',
   },
 }
