@@ -15,7 +15,7 @@ export const config = {
     title: 'Manado Night Ride',
     subtitle: 'Mencari Jejak Si Panda',
     start: 'Mulai Perjalanan',
-    hint: 'Nyalakan suara biar makin syahdu ♪',
+    hint: 'Nyalakan suara biar makin syahdu',
   },
 
   // ---------------- Chapter 1 ----------------
@@ -52,7 +52,7 @@ export const config = {
   // ---------------- Chapter 2 ----------------
   ride: {
     title: 'Chapter 2 · Coastal Night Ride',
-    tutorial: 'Geser ke atas/bawah untuk pindah jalur. Ambil ♥ & susu kotak, hindari lubang!',
+    tutorial: 'Geser ke atas/bawah untuk pindah jalur. Ambil hati & susu kotak, hindari lubang!',
     quest: 'Menuju Malalayang Beach Walk',
     chatter: [
       { speaker: GIRL, text: 'Anginnya enak banget...' },
@@ -62,11 +62,11 @@ export const config = {
       { speaker: GIRL, text: 'Kalau kayak gini terus, aku nggak mau sampai-sampai.' },
     ] as Line[],
     bump: [
-      { speaker: GIRL, text: 'Aduh! Lubangnyaaa! Pelan-pelan sayang 😤' },
+      { speaker: GIRL, text: 'Aduh! Lubangnyaaa! Pelan-pelan sayang!' },
       { speaker: GIRL, text: 'Hampir aja pinguinnya jatuh!' },
       { speaker: GIRL, text: 'Itu lubang apa kolam ikan sih...' },
     ] as Line[],
-    pickupHeart: '+♥',
+    pickupHeart: '+1 hati',
     pickupMilk: '+susu',
     arrive: [
       { speaker: BOY, text: 'Sampai! Malalayang Beach Walk.' },
@@ -104,10 +104,10 @@ export const config = {
 
   // ---------------- Chapter 4 ----------------
   cake: {
-    quest: 'Tiup lilinnya 🎂',
+    quest: 'Tiup lilinnya',
     instruction: 'Pejamkan mata... buat harapan terbaikmu... lalu ketuk untuk tiup lilinnya!',
     blown: [
-      { speaker: BOY, text: 'Selamat ulang tahun, sayang! 🎉' },
+      { speaker: BOY, text: 'Selamat ulang tahun, sayang!' },
       { speaker: BOY, text: 'Aku selalu mendoakan yang terbaik untukmu — semoga hatimu selalu tenang dan bahagia.' },
       { speaker: BOY, text: 'Ada satu kotak pesan dan kenangan buat kamu. Baca pelan-pelan ya.' },
     ] as Line[],
@@ -133,7 +133,7 @@ export const config = {
     motion: {
       src: 'photos/motion.mp4',
       title: 'A Little Story',
-      caption: 'Made just for you ♥',
+      caption: 'Made just for you',
     },
     // Put .mp3 files in public/music/. If missing, built-in lo-fi plays instead.
     playlist: [
@@ -157,7 +157,7 @@ export const config = {
           { t: 26, text: "I, I'm stuck on you, wow" },
           { t: 31, text: "I, I'm stuck on you" },
           { t: 35, text: 'How could I ever go on without you now?' },
-          { t: 41, text: '♥  Always For You  ♥' },
+          { t: 41, text: 'Always For You' },
         ],
       },
       { title: 'Evening Together', artist: 'Our Song', src: 'music/lagu-2.mp3' },

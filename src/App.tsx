@@ -14,6 +14,7 @@ import { Controls } from './components/Controls'
 import { DialogBox, type DialogHandle, type DialogState } from './components/DialogBox'
 import { ChapterCard, Hud, MuteButton } from './components/Hud'
 import { Keepsake } from './components/Keepsake'
+import { MusicNoteIcon, PlayIcon } from './components/Icons'
 
 type Chapter = 'landing' | 'ch1' | 'ride' | 'ch3' | 'cake' | 'keepsake'
 const NEXT: Record<Chapter, Chapter> = { landing: 'ch1', ch1: 'ride', ride: 'ch3', ch3: 'cake', cake: 'keepsake', keepsake: 'landing' }
@@ -185,11 +186,15 @@ function Landing({ onStart }: { onStart: () => void }) {
         <button
           type="button"
           onClick={onStart}
-          className="start-pulse rounded-2xl border-[3px] border-ink bg-rose px-7 py-4 font-pixel text-sm text-cream shadow-[0_6px_0_#3b2418] active:translate-y-1 active:shadow-[0_2px_0_#3b2418]"
+          className="start-pulse inline-flex items-center gap-2.5 rounded-2xl border-[3px] border-ink bg-rose px-7 py-4 font-pixel text-sm text-cream shadow-[0_6px_0_#3b2418] active:translate-y-1 active:shadow-[0_2px_0_#3b2418]"
         >
-          ▶ {L.start}
+          <PlayIcon size={16} />
+          {L.start}
         </button>
-        <p className="rounded-full bg-ink/50 px-3 py-1 text-[12px] font-medium text-cream/90">{L.hint}</p>
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-ink/50 px-3 py-1 text-[12px] font-medium text-cream/90">
+          {L.hint}
+          <MusicNoteIcon size={13} className="text-cream/90" />
+        </p>
         <p className="hidden rounded-full bg-ink/40 px-3 py-1 text-[11px] font-medium text-cream/80 sm:block">
           Desktop: WASD / Panah · Space / Enter
         </p>

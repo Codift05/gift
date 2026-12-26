@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { input } from '../game/input'
+import { ChevronDownIcon, ChevronUpIcon } from './Icons'
 
 const R = 56 // radius joystick (px)
 
@@ -52,8 +53,12 @@ export function Controls({ onAction, verticalOnly = false }: { onAction: () => v
       >
         {verticalOnly && (
           <>
-            <span className="absolute top-2 left-1/2 -translate-x-1/2 font-pixel text-xs text-cream/80">▲</span>
-            <span className="absolute bottom-2 left-1/2 -translate-x-1/2 font-pixel text-xs text-cream/80">▼</span>
+            <span className="absolute top-2.5 left-1/2 -translate-x-1/2 text-cream/85">
+              <ChevronUpIcon size={12} />
+            </span>
+            <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 text-cream/85">
+              <ChevronDownIcon size={12} />
+            </span>
           </>
         )}
         <div

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { audio } from '../audio/audio'
+import { VolumeOffIcon, VolumeOnIcon } from './Icons'
 
 export function MuteButton({ className = '' }: { className?: string }) {
   const [muted, setMuted] = useState(audio.isMuted())
@@ -14,7 +15,7 @@ export function MuteButton({ className = '' }: { className?: string }) {
       }}
       className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border-[3px] border-ink bg-cream text-lg shadow-[0_3px_0_#3b2418] active:translate-y-0.5 active:shadow-none ${className}`}
     >
-      {muted ? '🔇' : '🔊'}
+      {muted ? <VolumeOffIcon size={20} /> : <VolumeOnIcon size={20} />}
     </button>
   )
 }

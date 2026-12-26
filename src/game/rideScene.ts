@@ -30,7 +30,7 @@ export class RideScene implements Scene {
   private bumpIdx = 0
   private hearts = 0
   private milks = 0
-  private floats: { x: number; y: number; t: number; text: string }[] = []
+  private floats: { x: number; y: number; t: number; text: string; heart?: boolean }[] = []
   private ending = false
   private lastPct = -1
   private vw = 390
@@ -56,7 +56,7 @@ export class RideScene implements Scene {
       const { u, sx } = this.layout()
       const sy = this.laneY(this.lane)
       audio.sfx('heart')
-      this.floats.push({ x: sx + 40 * u, y: sy - 110 * u, t: 0, text: '♥' })
+      this.floats.push({ x: sx + 40 * u, y: sy - 110 * u, t: 0, text: '', heart: true })
     }
   }
 
@@ -103,7 +103,7 @@ export class RideScene implements Scene {
       if (this.hearts > 0 || this.milks > 0) {
         lines.splice(1, 0, {
           speaker: config.names.girl,
-          text: `Yay! Sepanjang jalan kita dapet ${this.hearts} ♥ dan ${this.milks} susu kotak!`,
+          text: `Yay! Sepanjang jalan kita dapet ${this.hearts} hati dan ${this.milks} susu kotak!`,
         })
       }
       this.hooks.say(lines, () => this.hooks.finish())
@@ -278,13 +278,17 @@ export class RideScene implements Scene {
     for (const f of this.floats) {
       g.save()
       g.globalAlpha = 1 - f.t
-      g.font = `${Math.round(16 * Math.max(u, 0.8))}px Silkscreen, monospace`
-      g.textAlign = 'center'
-      g.lineWidth = 4
-      g.strokeStyle = OUTLINE
-      g.fillStyle = '#ffe8a8'
-      g.strokeText(f.text, f.x, f.y - f.t * 40)
-      g.fillText(f.text, f.x, f.y - f.t * 40)
+      if (f.heart) {
+        drawHeart(g, f.x, f.y - f.t * 40, Math.round(24 * Math.max(u, 0.85)))
+      } else {
+        g.font = `${Math.round(16 * Math.max(u, 0.8))}px Silkscreen, monospace`
+        g.textAlign = 'center'
+        g.lineWidth = 4
+        g.strokeStyle = OUTLINE
+        g.fillStyle = '#ffe8a8'
+        g.strokeText(f.text, f.x, f.y - f.t * 40)
+        g.fillText(f.text, f.x, f.y - f.t * 40)
+      }
       g.restore()
     }
     g.restore()
@@ -376,14 +380,15 @@ export class RideScene implements Scene {
     g.roundRect(x + 2, y + 2, Math.max(0, (w - 4) * this.progress), 8, 4)
     g.fill()
     drawHeart(g, x + w * this.progress, y + 6, 18)
+    drawHeart(g, x + 8, y + 27, 15)
     g.font = '13px Silkscreen, monospace'
     g.fillStyle = '#fff4dc'
     g.strokeStyle = OUTLINE
     g.lineWidth = 4
     g.textAlign = 'left'
-    const txt = `♥ ${this.hearts}   susu ${this.milks}`
-    g.strokeText(txt, x, y + 32)
-    g.fillText(txt, x, y + 32)
+    const txt = `${this.hearts}   susu ${this.milks}`
+    g.strokeText(txt, x + 22, y + 32)
+    g.fillText(txt, x + 22, y + 32)
     g.restore()
     void u
   }

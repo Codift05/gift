@@ -1,6 +1,7 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react'
 import type { Line } from '../data/config'
 import { audio } from '../audio/audio'
+import { ChevronDownIcon, StopSquareIcon } from './Icons'
 
 export type DialogState = { lines: Line[]; onDone?: () => void; key: number }
 export type DialogHandle = { advance: () => void }
@@ -64,8 +65,8 @@ export function DialogBox({ dialog, onClose, ref }: { dialog: DialogState; onClo
             <span className="invisible">{line.text.slice(shown)}</span>
           </p>
           {shown >= full && (
-            <span className="absolute right-4 bottom-2 animate-bounce font-pixel text-xs text-ink/70">
-              {idx < dialog.lines.length - 1 ? '▼' : '■'}
+            <span className="absolute right-4 bottom-2.5 animate-bounce text-ink/70">
+              {idx < dialog.lines.length - 1 ? <ChevronDownIcon size={12} /> : <StopSquareIcon size={9} />}
             </span>
           )}
         </div>

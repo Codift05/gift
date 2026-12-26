@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { config } from '../data/config'
 import { itemSpriteStyle } from '../data/assets'
 import { audio } from '../audio/audio'
+import { HeartIcon, MusicNoteIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ReplayIcon } from './Icons'
 
 type Tab = 'letter' | 'motion' | 'music' | 'wishes'
 const K = config.keepsake
@@ -47,9 +48,10 @@ export function Keepsake({ onReplay }: { onReplay: () => void }) {
         <button
           type="button"
           onClick={onReplay}
-          className="mx-auto mt-3 rounded-xl border-[3px] border-ink bg-cream/90 px-4 py-2 font-pixel text-[10px] text-ink shadow-[0_3px_0_#3b2418] active:translate-y-0.5 active:shadow-none"
+          className="mx-auto mt-3 inline-flex items-center gap-1.5 rounded-xl border-[3px] border-ink bg-cream/90 px-4 py-2 font-pixel text-[10px] text-ink shadow-[0_3px_0_#3b2418] active:translate-y-0.5 active:shadow-none"
         >
-          ↺ Play again from the start
+          <ReplayIcon size={13} />
+          Play again from the start
         </button>
       </div>
     </div>
@@ -67,7 +69,10 @@ function Letter() {
         </p>
       ))}
       <p className="mt-7">{l.closing}</p>
-      <p className="font-pixel text-sm text-rose">{l.signature} ♥</p>
+      <p className="inline-flex items-center gap-1.5 font-pixel text-sm text-rose">
+        {l.signature}
+        <HeartIcon size={14} className="text-rose" />
+      </p>
       <div className="mt-6 flex justify-end gap-2 opacity-90">
         <span style={itemSpriteStyle('penguin', 40)} />
         <span style={itemSpriteStyle('milk', 40)} />
@@ -80,35 +85,62 @@ function Letter() {
 function Motion() {
   const m = K.motion
   const [missing, setMissing] = useState(false)
+  const vidRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const v = vidRef.current
+    if (v) v.muted = audio.isMuted()
+    return audio.subscribe((muted) => {
+      if (vidRef.current) vidRef.current.muted = muted
+    })
+  }, [])
+
+  useEffect(
+    () => () => {
+      vidRef.current?.pause()
+      if (audio.isUnlocked()) audio.startMusic()
+    },
+    [],
+  )
+
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 overflow-y-auto overscroll-contain px-4 py-5">
-      <div className="relative flex aspect-[4/5] max-h-[380px] w-full max-w-[300px] flex-col items-center justify-center overflow-hidden rounded-2xl border-[3px] border-ink bg-[linear-gradient(160deg,#2c1e4a_0%,#6e3d62_55%,#c77c72_100%)] shadow-[0_6px_0_#3b2418]">
+      <div className="relative flex aspect-square max-h-[380px] w-full max-w-[360px] flex-col items-center justify-center overflow-hidden rounded-2xl border-[3px] border-ink bg-[#12101a] shadow-[0_6px_0_#3b2418]">
         {missing ? (
-          <div className="sparkle-field flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center opacity-95">
+          <div className="sparkle-field flex h-full w-full flex-col items-center justify-center gap-3 bg-[linear-gradient(160deg,#2c1e4a_0%,#6e3d62_55%,#c77c72_100%)] px-6 text-center opacity-95">
             <div className="flex items-center gap-2">
               <span style={itemSpriteStyle('penguin', 56)} aria-hidden />
               <span style={itemSpriteStyle('keychain', 48)} aria-hidden />
             </div>
             <p className="font-pixel text-[11px] text-cream">{m.title}</p>
-            <span className="rounded-full bg-night/45 px-3 py-1 text-[11px] font-semibold text-cream/90">
-              Motion Graphic space · ready for your video ♥
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-night/45 px-3 py-1 text-[11px] font-semibold text-cream/90">
+              Motion Graphic space · ready for your video
+              <HeartIcon size={11} className="text-rose" />
             </span>
           </div>
         ) : (
           <video
+            ref={vidRef}
             src={m.src}
             controls
             playsInline
             loop
             preload="metadata"
+            onPlay={() => audio.stopMusic()}
+            onPause={() => {
+              if (audio.isUnlocked()) audio.startMusic()
+            }}
             onError={() => setMissing(true)}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
           />
         )}
       </div>
       <div className="text-center">
         <p className="text-[14px] font-bold text-ink">{m.title}</p>
-        <p className="text-[12px] text-ink/65">{m.caption}</p>
+        <p className="inline-flex items-center gap-1 text-[12px] text-ink/65">
+          {m.caption}
+          <HeartIcon size={11} className="text-rose" />
+        </p>
       </div>
     </div>
   )
@@ -331,8 +363,9 @@ function Music() {
                 <span style={itemSpriteStyle('penguin', 44)} aria-hidden />
                 <span style={itemSpriteStyle('keychain', 40)} aria-hidden />
               </div>
-              <span className="rounded-full bg-night/45 px-3 py-1 text-[11px] font-semibold text-cream/90">
-                Motion Graphic space · ready for your photos ♥
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-night/45 px-3 py-1 text-[11px] font-semibold text-cream/90">
+                Motion Graphic space · ready for your photos
+                <HeartIcon size={11} className="text-rose" />
               </span>
             </div>
           )}
@@ -405,7 +438,12 @@ function Music() {
         </div>
       )}
 
-      {demo && <p className="max-w-[320px] text-center text-[11px] text-ink/65">Playing special lo-fi version for now ♪</p>}
+      {demo && (
+        <p className="inline-flex max-w-[320px] items-center justify-center gap-1.5 text-center text-[11px] text-ink/65">
+          Playing special lo-fi version for now
+          <MusicNoteIcon size={12} className="text-rose" />
+        </p>
+      )}
 
       <div className="w-full max-w-[360px]">
         <input
@@ -426,13 +464,13 @@ function Music() {
 
       <div className="flex items-center gap-4">
         <RoundBtn label="Lagu sebelumnya" onClick={() => step(-1)}>
-          ⏮
+          <PrevIcon size={15} />
         </RoundBtn>
         <RoundBtn big label={playing ? 'Jeda' : 'Putar'} onClick={() => (playing ? pause() : play())}>
-          {playing ? '❚❚' : '▶'}
+          {playing ? <PauseIcon size={20} /> : <PlayIcon size={20} className="translate-x-[1px]" />}
         </RoundBtn>
         <RoundBtn label="Lagu berikutnya" onClick={() => step(1)}>
-          ⏭
+          <NextIcon size={15} />
         </RoundBtn>
       </div>
       <label className="flex items-center gap-2 text-[12px] font-semibold text-ink/80">
