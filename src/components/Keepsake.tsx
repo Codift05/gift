@@ -89,7 +89,12 @@ function Motion() {
 
   useEffect(() => {
     const v = vidRef.current
-    if (v) v.muted = audio.isMuted()
+    if (!v) return
+    v.muted = audio.isMuted()
+    audio.stopMusic()
+    void v.play().catch(() => {
+      // autoplay blocked before user gesture; user can tap play on controls
+    })
     return audio.subscribe((muted) => {
       if (vidRef.current) vidRef.current.muted = muted
     })
@@ -122,10 +127,11 @@ function Motion() {
           <video
             ref={vidRef}
             src={m.src}
+            autoPlay
             controls
             playsInline
             loop
-            preload="metadata"
+            preload="auto"
             onPlay={() => audio.stopMusic()}
             onPause={() => {
               if (audio.isUnlocked()) audio.startMusic()
@@ -192,18 +198,31 @@ function Music() {
 
   const playingRef = useRef(false)
   playingRef.current = playing
+  const firstMount = useRef(true)
 
   useEffect(() => {
     const a = el.current!
     a.muted = audio.isMuted()
+    a.volume = vol
+    audio.stopMusic()
+    a.play()
+      .then(() => setPlaying(true))
+      .catch(() => {
+        // autoplay may be blocked if opened directly without gesture
+        setPlaying(false)
+      })
     return audio.subscribe((m) => (a.muted = m))
   }, [])
   useEffect(() => {
     if (el.current) el.current.volume = vol
     audio.setMusicLevel(vol)
   }, [vol])
-  // reload audio element whenever active track changes
+  // reload audio element whenever active track changes (skip initial mount)
   useEffect(() => {
+    if (firstMount.current) {
+      firstMount.current = false
+      return
+    }
     const a = el.current
     if (!a) return
     a.load()

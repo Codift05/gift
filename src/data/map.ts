@@ -48,7 +48,7 @@ export const spots = {
   cheese: { x: 970, y: 2061 },
   // Chapter 3
   penguin: { x: 1140, y: 1185 },
-  key: { x: 1250, y: 2560 },
+  key: { x: 1020, y: 2260 },
   gift: { x: 250, y: 1140 },
 } satisfies Record<string, Pt>
 

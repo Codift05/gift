@@ -319,6 +319,24 @@ export class WalkScene implements Scene {
 
     drawLighting(g, vw, vh, view, this.mode === 'ch3' ? 1 : 0, this.t)
 
+    // highlight active pickups above night overlay so key/penguin/gift stay unmistakably visible
+    if (this.mode === 'ch3') {
+      g.save()
+      g.scale(scale, scale)
+      g.translate(-view.x, -view.y)
+      g.globalCompositeOperation = 'lighter'
+      for (const th of this.things) {
+        if (!th.item || !th.visible()) continue
+        const pulse = 0.75 + 0.25 * Math.sin(this.t * 4 + th.pos.x)
+        const gr = g.createRadialGradient(th.pos.x, th.pos.y - 34, 0, th.pos.x, th.pos.y - 34, 88)
+        gr.addColorStop(0, `rgba(255,230,150,${0.32 * pulse})`)
+        gr.addColorStop(1, 'rgba(255,230,150,0)')
+        g.fillStyle = gr
+        g.fillRect(th.pos.x - 88, th.pos.y - 122, 176, 176)
+      }
+      g.restore()
+    }
+
     // prompts drawn above lighting so they stay readable
     const near = this.busy ? null : this.nearest()
     if (near) {
